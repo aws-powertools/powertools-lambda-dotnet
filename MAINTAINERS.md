@@ -60,9 +60,9 @@ These are the most common labels used by maintainers to triage issues, pull requ
 | Label                  | Usage                                                            | Notes                                                           |
 | ---------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- |
 | triage                 | New issues that require maintainers review                       | Issue template                                                  |
-| bug                    | Unexpected, reproducible and unintended software behavior        | PR/Release automation; Doc snippets are excluded;               |
+| bug                    | Unexpected, reproducible and unintended software behavior        | PR automation; Doc snippets are excluded;                       |
 | not-a-bug              | New and existing bug reports incorrectly submitted as bug        | Analytics                                                       |
-| documentation          | Documentation improvements                                       | PR/Release automation; Doc additions, fixes, etc.;              |
+| documentation          | Documentation improvements                                       | PR automation; Doc additions, fixes, etc.;                      |
 | feature-request        | New or enhancements to existing features                         | Issue template                                                  |
 | RFC                    | Technical design documents related to a feature request          | Issue template                                                  |
 | bug-upstream           | Bug caused by upstream dependency                                |                                                                 |
@@ -77,8 +77,8 @@ These are the most common labels used by maintainers to triage issues, pull requ
 | do-not-merge           | PRs that are blocked for varying reasons                         | Timeline is uncertain                                           |
 | tests                  | PRs that add or change tests                                     | PR automation                                                   |
 | `area/<utility>`       | PRs related to a Powertools for AWS Lambda (.NET) utility, e.g. `logging`, `tracing`   | PR automation                                                   |
-| feature                | New features or minor changes                                    | PR/Release automation                                           |
-| dependencies           | Changes that touch dependencies, e.g. Dependabot, etc.           | PR/ automation                                                  |
+| feature                | New features or minor changes                                    | PR automation                                                   |
+| dependencies           | Changes that touch dependencies, e.g. Dependabot, etc.           | PR/Release automation                                           |
 | github-actions         | Changes in GitHub workflows                                      | PR automation                                                   |
 | github-templates       | Changes in GitHub issue/PR templates                             | PR automation                                                   |
 | internal               | Changes in governance and chores (linting setup, baseline, etc.) | PR automation                                                   |
@@ -144,6 +144,12 @@ See [Common scenarios](#common-scenarios) section for additional guidance.
 Releases mare managed by maintainers and follow a rigorous internal release process.
 
 Make sure you are using the `develop` branch and it is up to date with the origin.
+
+#### Drafting release notes
+
+Release Drafter groups merged PRs by the Conventional Commits type in their title. If a change would appear in the wrong section, correct its title before merging.
+
+A breaking title or the `breaking-change` label takes priority, followed by deprecations marked with `deprecated`. The `dependencies` label puts otherwise unmatched PRs in Maintenance. Apply `skip-changelog` to omit a PR from the draft.
 
 ### Maintain Overall Health of the Repo
 
